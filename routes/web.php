@@ -10,6 +10,11 @@ Route::get('/', function () {
 
 // Temporary route for deployment - DELETE THIS AFTER RUNNING
 Route::get('/deploy-setup', function () {
+    // Generate APP_KEY if it's empty
+    if (!env('APP_KEY')) {
+        Artisan::call('key:generate', ['--force' => true]);
+    }
+    
     Artisan::call('migrate:fresh --seed --force');
-    return "Database migrations and seeding finished!";
+    return "Application key generated, database migrations and seeding finished!";
 });
